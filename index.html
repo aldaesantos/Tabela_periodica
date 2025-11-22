@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construtor da Tabela Periódica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Monte a Tabela Periódica</h1>
+        <div id="status-bar">
+            Tempo: <span id="cronometro">00:00</span> |
+            Modo: <span id="modo-atual">Símbolo</span>
+        </div>
+    </header>
+
+    <main>
+        <div id="tabela-container">
+            <div id="tabela-grid">
+                </div>
+            
+            <div id="linhas-inferiores">
+                <div id="lantanideos-grid"></div>
+                <div id="actinideos-grid"></div>
+            </div>
+        </div>
+
+        <div id="pecas-area">
+            <h2>Elementos para Arrastar</h2>
+            <div id="pecas-elementos">
+                </div>
+        </div>
+    </main>
+
+    <script src="elementos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

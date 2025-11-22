@@ -1,0 +1,232 @@
+/* Definições Gerais */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #007bff;
+}
+
+#status-bar {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* --- Layout Principal (Tabela e Peças Lado a Lado) --- */
+main {
+    width: 95%;
+    max-width: 1400px; /* Aumenta a largura máxima */
+    margin: 0 auto;
+    display: flex; /* Habilita o Flexbox para alinhar lado a lado */
+    gap: 20px;
+    flex-wrap: wrap; 
+    justify-content: center;
+}
+
+/* 1. Layout da Tabela (O Tabuleiro) */
+#tabela-container {
+    width: 70%; /* A tabela ocupa 70% da área */
+    min-width: 600px; 
+    margin-bottom: 30px;
+}
+
+#tabela-grid {
+    display: grid;
+    /* 18 colunas para a tabela periódica */
+    grid-template-columns: repeat(18, 1fr);
+    grid-template-rows: repeat(7, auto);
+    gap: 2px;
+}
+
+/* Estilo Básico de Uma Célula Vazia (Onde o Elemento Vai) */
+.celula-vazia {
+    border: 1px dashed #ccc;
+    height: 60px; /* Altura padrão para todas as células */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8em;
+    cursor: default;
+    background-color: #fff;
+    transition: background-color 0.2s;
+}
+
+/* Espaços Vazios da Tabela - Onde não há elementos */
+.celula-vazia[data-vazia="true"] {
+    border: none;
+    background-color: transparent;
+}
+
+/* 2. Layout das Linhas Inferiores (Lantanídeos/Actinídeos) */
+#linhas-inferiores {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 2px solid #ddd;
+}
+
+#lantanideos-grid, #actinideos-grid {
+    display: grid;
+    /* 15 colunas para as séries de lantanídeos e actinídeos */
+    grid-template-columns: repeat(15, 1fr);
+    gap: 2px;
+    margin-top: 5px;
+    /* Alinha o início com o Grupo 3 da tabela principal */
+    margin-left: calc(3 * (100% / 18)); 
+}
+
+/* 3. Estilo das Peças Arrastáveis (Os Elementos) */
+#pecas-area {
+    width: 25%; /* A área de peças ocupa 25% da área principal */
+    min-width: 300px; 
+    text-align: center;
+}
+
+#pecas-elementos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start; /* Alinha as peças à esquerda */
+    border: 2px solid #007bff;
+    padding: 15px 5px; 
+    background-color: #e9f5ff;
+    min-height: 250px; 
+    max-height: 800px; /* Limita a altura máxima */
+    overflow-y: auto; /* Adiciona uma barra de rolagem */
+}
+
+.elemento-peca {
+    width: 65px; /* Diminui a largura da peça */
+    height: 65px; /* Diminui a altura da peça */
+    margin: 4px; 
+    border: 2px solid #555;
+    border-radius: 5px;
+    cursor: grab;
+    background-color: #fff;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.1s, box-shadow 0.1s;
+    position: relative; /* Para posicionar o número atômico */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    user-select: none;
+}
+
+.elemento-peca:hover {
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.simbolo {
+    font-size: 1.5em;
+}
+
+.numero-atomico {
+    font-size: 0.7em;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+}
+
+/* Estilo para Células Acertadas (fixas no lugar) */
+.acertado {
+    border: 2px solid; 
+    color: #333;
+    font-weight: bold;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    cursor: default !important; /* Remove o cursor de arrastar */
+}
+
+
+/* --- Mídia Query para Telas Menores (Layout Empilhado) --- */
+@media (max-width: 1000px) {
+    main {
+        flex-direction: column; /* Empilha os elementos verticalmente */
+    }
+    #tabela-container, #pecas-area {
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+/* --- Cores de Família --- */
+
+/* Metais Alcalinos */
+.Metal-Alcalino, .acertado.Metal-Alcalino {
+    background-color: #ff9999;
+    border-color: #ff4d4d;
+}
+
+/* Metais Alcalino Terrosos */
+.Metal-Alcalino-Terroso, .acertado.Metal-Alcalino-Terroso {
+    background-color: #ffcc99;
+    border-color: #ff9933;
+}
+
+/* Metais de Transição */
+.Metal-de-Transição, .acertado.Metal-de-Transição {
+    background-color: #ffff99;
+    border-color: #cccc00;
+}
+
+/* Lantanídeos */
+.Lantanídeo, .acertado.Lantanídeo {
+    background-color: #ccffcc;
+    border-color: #66cc66;
+}
+
+/* Actinídeos */
+.Actinídeo, .acertado.Actinídeo {
+    background-color: #99ffcc;
+    border-color: #33cc99;
+}
+
+/* Outros Metais */
+.Outro-Metal, .acertado.Outro-Metal {
+    background-color: #cce0ff;
+    border-color: #66a3ff;
+}
+
+/* Semimetais */
+.Semimetal, .acertado.Semimetal {
+    background-color: #e6e6fa;
+    border-color: #b3b3ff;
+}
+
+/* Não-Metais */
+.Não-Metal, .acertado.Não-Metal {
+    background-color: #f7e6ff;
+    border-color: #cc99ff;
+}
+
+/* Halogênios */
+.Halogênio, .acertado.Halogênio {
+    background-color: #e0f2f2;
+    border-color: #99cccc;
+}
+
+/* Gases Nobres */
+.Gás-Nobre, .acertado.Gás-Nobre {
+    background-color: #c2c2d6;
+    border-color: #8c8cbf;
+}
+
+/* --- Classes para o Modo de Jogo (Esconder/Mostrar) --- */
+.esconder {
+    display: none !important;
+}
